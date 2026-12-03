@@ -1,0 +1,83 @@
+{
+  "projectType": "webapp",
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci"],
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "typescript-no-emit",
+      "kind": "process",
+      "command": "npx",
+      "args": ["tsc", "--noEmit"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "changed-app-files-lint",
+      "kind": "process",
+      "command": "npx",
+      "args": [
+        "eslint",
+        "src/i18n.tsx",
+        "src/i18n.test.ts",
+        "src/unread-messages-context.tsx",
+        "src/components/ListingCard.tsx",
+        "src/app/(tabs)/_layout.tsx",
+        "src/app/(tabs)/profil.tsx",
+        "src/app/(tabs)/publier.tsx",
+        "src/app/(tabs)/carte.tsx",
+        "src/app/(tabs)/home.tsx",
+        "src/app/(tabs)/messages.tsx",
+        "src/app/chat/[id].tsx",
+        "src/app/notifications.tsx",
+        "src/app/bien/[id].tsx",
+        "src/app/mes-annonces.tsx",
+        "src/app/admin.tsx",
+        "src/app/resultats.tsx",
+        "src/app/filtres.tsx",
+        "src/app/favoris.tsx",
+        "src/app/login.tsx",
+        "src/app/signup.tsx",
+        "src/app/admin-login.tsx",
+        "src/app/mot-de-passe-oublie.tsx",
+        "src/app/modifier-profil.tsx",
+        "src/app/_layout.tsx",
+        "src/components/RealMap.tsx",
+        "src/components/RealMap.native.tsx",
+        "src/components/RealMap.web.tsx",
+        "src/components/real-map-utils.ts",
+        "src/components/real-map.types.ts",
+        "src/components/real-map-utils.test.ts",
+        "src/data.ts",
+        "src/api.ts"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "expo-web-home-responds",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "web", "--", "--port", "8082"],
+      "url": "http://127.0.0.1:8082/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 180
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+# Welcome to your Expo app 👋
+
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+
+## Get started
+
+1. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+2. Start the app
+
+   ```bash
+   npx expo start
+   ```
+
+In the output, you'll find options to open the app in a
+
+- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+
+You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Get a fresh project
+
+When you're ready, run:
+
+```bash
+npm run reset-project
+```
+
+This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+
+### Other setup steps
+
+- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
+- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
+- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+
+## Learn more
+
+To learn more about developing your project with Expo, look at the following resources:
+
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+
+## Join the community
+
+Join our community of developers creating universal apps.
+
+- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
+- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Backend integration
+
+The app uses the DarImmo backend under `/api`. In Expo development, the app
+uses the development-server host when available, which lets a physical device
+reach a backend running on the same computer. Set `EXPO_PUBLIC_API_URL` to the
+backend origin to override this (for example when using a tunnel or a deployed
+backend):
+
+```powershell
+$env:EXPO_PUBLIC_API_URL = "http://192.168.1.20:5000"
+npm start
+```
+
+Without an Expo development host, defaults are `http://10.0.2.2:5000` on
+Android and `http://localhost:5000` on iOS/web. The JWT is stored with Expo SecureStore.
+On web, the JWT uses `sessionStorage` because SecureStore is native-only; it
+is cleared when the browser session ends. The dark-mode preference is saved
+with SecureStore on native and `localStorage` on web. Do not place backend
+credentials or MongoDB connection strings in this app.
+
+## Maps
+
+The listing map and publishing location picker use OpenStreetMap tiles and
+real GeoJSON coordinates. Map tiles require an internet connection; the
+publishing picker is limited to the application's Tunisia coverage area.
+
+## Validation
+
+```powershell
+npm install
+npx tsc --noEmit
+npx eslint .
+```
